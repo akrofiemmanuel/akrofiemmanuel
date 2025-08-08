@@ -168,7 +168,7 @@ async def get_all_users(current_user_id: Optional[str] = None):
     if current_user_id:
         query = {"id": {"$ne": current_user_id}}
     
-    users = await users_collection.find(query).to_list(100)
+    users = await users_collection.find(query, {"_id": 0}).to_list(100)
     return {"users": users}
 
 @app.get("/api/messages/{user_id}/{contact_id}")
