@@ -153,7 +153,7 @@ async def create_user(user_data: CreateUser):
     )
     
     await users_collection.insert_one(user.dict())
-    return {"user": user, "message": "User created successfully"}
+    return {"user": user.dict(), "message": "User created successfully"}
 
 @app.get("/api/users/{user_id}")
 async def get_user(user_id: str):
