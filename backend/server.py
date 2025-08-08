@@ -178,7 +178,7 @@ async def get_messages(user_id: str, contact_id: str):
             {"sender_id": user_id, "receiver_id": contact_id},
             {"sender_id": contact_id, "receiver_id": user_id}
         ]
-    }).sort("timestamp", 1).to_list(100)
+    }, {"_id": 0}).sort("timestamp", 1).to_list(100)
     
     return {"messages": messages}
 
