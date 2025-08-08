@@ -157,7 +157,7 @@ async def create_user(user_data: CreateUser):
 
 @app.get("/api/users/{user_id}")
 async def get_user(user_id: str):
-    user = await users_collection.find_one({"id": user_id})
+    user = await users_collection.find_one({"id": user_id}, {"_id": 0})
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
     return user
