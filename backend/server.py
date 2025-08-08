@@ -208,7 +208,7 @@ async def send_message(message_data: dict):
     
     success = await manager.send_personal_message(websocket_message, message_data["receiver_id"])
     
-    return {"message": message, "delivered": success}
+    return {"message": message.dict(), "delivered": success}
 
 # WebSocket endpoint
 @app.websocket("/api/ws/{user_id}")
